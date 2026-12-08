@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2 - 2026-12-08
+
+### Fixed
+- New installs of 1.2.0 and 1.2.1 did not create the "AgeCheckedPlus+Verifico" integration or the "Age verify this product" attribute, so "Specific Products" mode could not be used. Magento skipped the data patch because it was marked as version 1.0.20. The renamed patch now runs on every store, including ones already on 1.2.0 or 1.2.1. Where the integration and attribute already exist, it updates them, and the integration gets the permissions listed in `etc/integration/api.xml`.
+
 ## 1.2.1 - 2026-11-26
 
 ### Changed

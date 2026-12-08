@@ -8,15 +8,15 @@ use Magento\Eav\Model\Entity\Attribute\Source\Boolean;
 use Magento\Eav\Setup\EavSetupFactory;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
-use Magento\Framework\Setup\Patch\PatchVersionInterface;
 use Magento\Integration\Model\ConfigBasedIntegrationManager;
 use Verifico\Ageverify\Model\Config;
 
 /**
- * Replaces the old Setup/InstallData.php. Stores that already ran it (module data
- * version 1.0.20 or later) skip this patch.
+ * Creates the integration and the product attribute. Replaces AddAgeVerifyProductAttribute,
+ * whose PatchVersionInterface made Magento skip it on new installs, so it runs again on
+ * every store. Safe to re-run: both calls update what already exists.
  */
-class AddAgeVerifyProductAttribute implements DataPatchInterface, PatchVersionInterface
+class CreateIntegrationAndProductAttribute implements DataPatchInterface
 {
     public function __construct(
         private ModuleDataSetupInterface $setup,
@@ -60,11 +60,6 @@ class AddAgeVerifyProductAttribute implements DataPatchInterface, PatchVersionIn
         );
 
         return $this;
-    }
-
-    public static function getVersion(): string
-    {
-        return '1.0.20';
     }
 
     public static function getDependencies(): array
