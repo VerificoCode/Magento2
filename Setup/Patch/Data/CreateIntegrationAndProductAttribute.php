@@ -8,29 +8,25 @@ use Magento\Eav\Model\Entity\Attribute\Source\Boolean;
 use Magento\Eav\Setup\EavSetupFactory;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
-use Magento\Integration\Model\ConfigBasedIntegrationManager;
 use Verifico\Ageverify\Model\Config;
 
 /**
- * Creates the integration and the product attribute. Replaces AddAgeVerifyProductAttribute,
- * whose PatchVersionInterface made Magento skip it on new installs, so it runs again on
- * every store. Safe to re-run: both calls update what already exists.
+ * Creates the product attribute. Replaces AddAgeVerifyProductAttribute, whose
+ * PatchVersionInterface made Magento skip it on new installs. Safe to re-run: the
+ * attribute is updated if it exists. Setup/RecurringData now creates the integration;
+ * the class keeps its name because Magento records patches by class name.
  */
 class CreateIntegrationAndProductAttribute implements DataPatchInterface
 {
     public function __construct(
         private ModuleDataSetupInterface $setup,
         private EavSetupFactory $eavSetupFactory,
-        private ConfigBasedIntegrationManager $integrationManager,
         private Config $unityConfig
     ) {
     }
 
     public function apply(): self
     {
-        // Name must match etc/integration/config.xml
-        $this->integrationManager->processIntegrationConfig([$this->unityConfig->getUnityIntegrationRef()]);
-
         $group = $this->unityConfig->getUnityName();
         // With 'group' set, the attribute is added to that group in every product attribute set
         $this->eavSetupFactory->create(['setup' => $this->setup])->addAttribute(
