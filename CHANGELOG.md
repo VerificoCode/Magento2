@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.3 - 2026-12-09
+
+### Fixed
+- The integration was not granted the permissions in `etc/integration/api.xml` during `bin/magento setup:upgrade`. Magento needs an area to build the admin ACL, so it logged "Could not create an acl object: Area code is not set" and granted nothing, and AgeChecked Plus+ calls such as setting the Age Verification Status returned 401. The integration is now created or updated in admin area emulation.
+
+### Changed
+- The integration is created or updated, and granted the permissions in `etc/integration/api.xml`, on every `bin/magento setup:upgrade`, not once in a data patch. Stores on 1.2.2 get the missing permissions when they upgrade.
+
 ## 1.2.2 - 2026-12-08
 
 ### Fixed
